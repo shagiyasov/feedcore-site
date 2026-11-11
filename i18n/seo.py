@@ -1,0 +1,179 @@
+#!/usr/bin/env python3
+"""
+Проставляет в dist/ техническое SEO и генерирует служебные файлы.
+
+Что делает:
+  • canonical на чистый адрес      — убирает дубли /about и /about.html
+  • og:url, og:image, og:locale    — превью ссылки в Telegram, WhatsApp и соцсетях
+  • twitter:card                   — то же самое для X/Twitter
+  • hreflang → абсолютные адреса   — так их требует Google
+  • JSON-LD Organization           — карточка завода в поиске (только главные страницы)
+  • robots.txt, sitemap.xml        — с перечнем всех 15 страниц и языковых версий
+
+Запускается из make-dist.sh после clean_urls.py: тот уже привёл ссылки
+к чистому виду, здесь мы считаем по тому же правилу адреса для canonical.
+
+Повторный запуск безопасен: ранее вставленные теги сначала удаляются.
+"""
+import os
+import posixpath
+import re
+
+SITE = "https://feedcore.uz"
+OG_IMAGE = "/assets/img/hero-animals.jpg"
+OG_IMAGE_W, OG_IMAGE_H = 1717, 916
+
+DIST = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "dist")
+PAGES = ["index.html", "about.html", "products.html", "services.html", "contacts.html"]
+LANGS = {"": "ru", "en/": "en", "uz/": "uz"}
+OG_LOCALE = {"ru": "ru_RU", "en": "en_US", "uz": "uz_UZ"}
+
+# Данные завода — держать в согласии с таблицей «Данные о заводе» в README
+PLANT = {
+    "phone": "+998981243344",
+    "street": "Mustaqillik ko'chasi, 399-uy, G'alla-quduq mahallasi, Do'stlik QFY",
+    "locality": "Ohangaron tumani",
+    "region": "Toshkent viloyati",
+    "country": "UZ",
+    "founded": "1971",
+}
+PLANT_DESC = {
+    "ru": "Производство куриной мясокостной и рыбной муки, переработка биологических отходов.",
+    "en": "Production of chicken meat and bone meal and fish meal, biological waste processing.",
+    "uz": "Tovuq go‘sht-suyak uni va baliq uni ishlab chiqarish, biologik chiqindilarni qayta ishlash.",
+}
+
+# всё, что вставляем сами — чтобы при повторном прогоне не копилось
+INJECTED = re.compile(
+    r'\s*<(?:link rel="canonical"[^>]*>'
+    r'|meta property="og:(?:url|image|image:width|image:height|locale|site_name)"[^>]*>'
+    r'|meta name="twitter:[^"]*"[^>]*>'
+    r'|script type="application/ld\+json">.*?</script>)',
+    re.S,
+)
+
+
+def clean_url(rel_path):
+    """dist-относительный путь файла → чистый адрес от корня сайта."""
+    p = rel_path.replace(os.sep, "/")
+    if not p.endswith(".html"):           # уже чистый адрес — отдаём как есть
+        return p if p.startswith("/") else "/" + p
+    stem = p[: -len(".html")]
+    if stem == "index":
+        return "/"
+    if stem.endswith("/index"):
+        return "/" + stem[: -len("index")]
+    return "/" + stem
+
+
+def org_jsonld(lang, url):
+    """Карточка организации. Ставим только на главные — так требует schema.org."""
+    return (
+        '<script type="application/ld+json">'
+        '{"@context":"https://schema.org","@type":"Organization",'
+        '"name":"FeedCore",'
+        f'"url":"{url}",'
+        f'"logo":"{SITE}/assets/img/logo-mark.png",'
+        f'"image":"{SITE}{OG_IMAGE}",'
+        f'"description":"{PLANT_DESC[lang]}",'
+        f'"foundingDate":"{PLANT["founded"]}",'
+        f'"telephone":"{PLANT["phone"]}",'
+        '"address":{"@type":"PostalAddress",'
+        f'"streetAddress":"{PLANT["street"]}",'
+        f'"addressLocality":"{PLANT["locality"]}",'
+        f'"addressRegion":"{PLANT["region"]}",'
+        f'"addressCountry":"{PLANT["country"]}"'
+        "}}"
+        "</script>"
+    )
+
+
+def process(path, rel, lang):
+    html = open(path, encoding="utf-8").read()
+    html = INJECTED.sub("", html)
+
+    url = SITE + clean_url(rel)
+
+    # hreflang → абсолютные. clean_urls.py отрабатывает раньше и обычно уже
+    # привёл их к виду /about, но на случай запуска по сырой сборке
+    # поддерживаем и относительный вид вроде ../about.html
+    def abs_alt(m):
+        href = m.group(2)
+        if href.startswith("/"):
+            path = href
+        else:
+            page_dir = posixpath.dirname(rel.replace(os.sep, "/"))
+            path = clean_url(posixpath.normpath(posixpath.join(page_dir, href)))
+        return f'<link rel="alternate" hreflang="{m.group(1)}" href="{SITE}{path}">'
+
+    html = re.sub(
+        r'<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">', abs_alt, html
+    )
+
+    tags = [
+        f'<link rel="canonical" href="{url}">',
+        f'<meta property="og:url" content="{url}">',
+        f'<meta property="og:site_name" content="FeedCore">',
+        f'<meta property="og:locale" content="{OG_LOCALE[lang]}">',
+        f'<meta property="og:image" content="{SITE}{OG_IMAGE}">',
+        f'<meta property="og:image:width" content="{OG_IMAGE_W}">',
+        f'<meta property="og:image:height" content="{OG_IMAGE_H}">',
+        '<meta name="twitter:card" content="summary_large_image">',
+    ]
+    if os.path.basename(rel) == "index.html":
+        tags.append(org_jsonld(lang, url))
+
+    html = html.replace("</head>", "\n".join(tags) + "\n</head>", 1)
+    open(path, "w", encoding="utf-8").write(html)
+    return url
+
+
+def main():
+    if not os.path.isdir(DIST):
+        raise SystemExit("нет папки dist/ — сначала соберите её")
+
+    urls = []
+    for prefix, lang in LANGS.items():
+        for page in PAGES:
+            rel = prefix + page
+            path = os.path.join(DIST, rel)
+            if os.path.exists(path):
+                urls.append((page, lang, process(path, rel, lang)))
+
+    # sitemap со ссылками на языковые версии каждой страницы
+    by_page = {}
+    for page, lang, url in urls:
+        by_page.setdefault(page, {})[lang] = url
+
+    lines = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"'
+        ' xmlns:xhtml="http://www.w3.org/1999/xhtml">',
+    ]
+    for page in PAGES:
+        for lang, url in by_page.get(page, {}).items():
+            lines.append("  <url>")
+            lines.append(f"    <loc>{url}</loc>")
+            for alt_lang, alt_url in by_page[page].items():
+                lines.append(
+                    f'    <xhtml:link rel="alternate" hreflang="{alt_lang}" href="{alt_url}"/>'
+                )
+            lines.append(
+                f'    <xhtml:link rel="alternate" hreflang="x-default"'
+                f' href="{by_page[page]["ru"]}"/>'
+            )
+            lines.append("  </url>")
+    lines.append("</urlset>")
+    open(os.path.join(DIST, "sitemap.xml"), "w", encoding="utf-8").write(
+        "\n".join(lines) + "\n"
+    )
+
+    open(os.path.join(DIST, "robots.txt"), "w", encoding="utf-8").write(
+        "User-agent: *\nAllow: /\n\n" f"Sitemap: {SITE}/sitemap.xml\n"
+    )
+
+    print(f"SEO: теги на {len(urls)} страницах, sitemap.xml ({len(urls)} адресов), robots.txt")
+
+
+if __name__ == "__main__":
+    main()

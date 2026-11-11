@@ -1,0 +1,7 @@
+# результат сборки — Netlify собирает его сам
+dist/
+dist.zip
+# системный мусор
+.DS_Store
+.claude/
+__pycache__/

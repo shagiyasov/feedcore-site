@@ -1,0 +1,4 @@
+# Netlify собирает сайт из исходников при каждом изменении в GitHub
+[build]
+  command = "bash make-dist.sh"
+  publish = "dist"
