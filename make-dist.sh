@@ -26,9 +26,14 @@ rm -f dist/assets/img/logo-mark-light.svg \
       dist/assets/img/logo-mark-green.svg \
       dist/assets/img/logo-mark.svg
 
-echo "→ архивирую"
-( cd dist && zip -qr ../dist.zip . -x ".*" )
+# архив нужен только для ручной выкладки (Netlify Drop); Netlify собирает
+# из dist/ сам, а в его сборочном образе zip может не быть — не падаем
+if command -v zip >/dev/null 2>&1; then
+  echo "→ архивирую"
+  ( cd dist && zip -qr ../dist.zip . -x ".*" )
+fi
 
 echo
-echo "готово: dist/ ($(du -sh dist | cut -f1)) и dist.zip ($(du -h dist.zip | cut -f1))"
+echo "готово: dist/ ($(du -sh dist | cut -f1))"
+[ -f dist.zip ] && echo "архив: dist.zip ($(du -h dist.zip | cut -f1))"
 echo "страниц: $(find dist -name '*.html' | wc -l | tr -d ' ')"
