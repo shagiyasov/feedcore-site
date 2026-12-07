@@ -263,6 +263,10 @@ python3 i18n/build.py
 ## Фотографии
 
 Исходники лежат в корне проекта, для сайта пережаты в JPEG и сложены в `assets/img/`.
+Рядом с каждым JPEG лежит WebP той же картинки (на ~35% легче): в разметке фото обёрнуто
+в `<picture><source srcset="assets/img/файл.webp" type="image/webp"><img src="…jpg">…</picture>`,
+браузер берёт WebP, старые — JPEG. Добавляете фото — сделайте и WebP-версию.
+`picture{display:contents}` в `style.css` — чтобы обёртка не влияла на вёрстку.
 
 | Файл | Где | Как показан |
 |---|---|---|

@@ -108,6 +108,7 @@ def build(lang, depth):
         if depth:
             html = html.replace('href="assets/', 'href="../assets/')
             html = html.replace('src="assets/', 'src="../assets/')
+            html = html.replace('srcset="assets/', 'srcset="../assets/')
             html = html.replace('data-zoom="assets/', 'data-zoom="../assets/')
         # hreflang + переключатель
         html = html.replace('<link rel="stylesheet"',

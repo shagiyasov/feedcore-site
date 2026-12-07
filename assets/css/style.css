@@ -821,6 +821,10 @@ body.no-scroll{overflow:hidden}
 .compare td{color:var(--muted)}
 .compare .num{font-variant-numeric:tabular-nums;color:var(--brand);font-weight:600;white-space:nowrap}
 
+/* WebP с запасным JPEG: обёртка <picture> не должна влиять на раскладку —
+   картинка ведёт себя так, будто лежит прямо в родителе */
+picture{display:contents}
+
 /* ---------- Фотоблок ---------- */
 .media{
   position:relative;margin:0;overflow:hidden;

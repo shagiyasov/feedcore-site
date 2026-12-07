@@ -79,6 +79,7 @@ def org_jsonld(lang, url):
     return (
         '<script type="application/ld+json">'
         '{"@context":"https://schema.org","@type":"Organization",'
+        f'"@id":"{SITE}/#org",'
         '"name":"FeedCore",'
         f'"url":"{url}",'
         f'"logo":"{SITE}/assets/img/logo-mark.png",'
@@ -110,6 +111,7 @@ def local_business_jsonld(lang, url):
         "name": "FeedCore",
         "url": SITE + clean_url(("" if lang == "ru" else lang + "/") + "index.html"),
         "@id": SITE + "/#plant",
+        "parentOrganization": {"@id": SITE + "/#org"},
         "image": SITE + OG_IMAGE,
         "logo": SITE + "/assets/img/logo-mark.png",
         "description": PLANT_DESC[lang],
