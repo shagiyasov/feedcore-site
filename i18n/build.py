@@ -21,11 +21,11 @@ LANGS = [('ru','RU','Русский'), ('en','EN','English'), ('uz','UZ','O‘zb
 # ---- Блоки, которые переводятся целиком (порядок слов не совпадает) ----
 BLOCKS = {
  'en': {
-   'до <span data-count="100">0</span><sup>т</sup>': 'up to <span data-count="100">0</span><sup>t</sup>',
+   'до <span data-count="100">100</span><sup>т</sup>': 'up to <span data-count="100">100</span><sup>t</sup>',
    '<sup>т</sup>': '<sup>t</sup>',
  },
  'uz': {
-   'до <span data-count="100">0</span><sup>т</sup>': '<span data-count="100">0</span><sup>t</sup> gacha',
+   'до <span data-count="100">100</span><sup>т</sup>': '<span data-count="100">100</span><sup>t</sup> gacha',
    '<sup>т</sup>': '<sup>t</sup>',
  },
 }
