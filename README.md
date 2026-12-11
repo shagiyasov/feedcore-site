@@ -72,6 +72,7 @@ dist/                  Результат сборки — это и залив�
 | Линии | 4, оборудование ERCIM Recovery Systems | `index.html`, `about.html`, `services.html` |
 | Телефон | +998 98 124-33-44 | все страницы: шапка мобильного меню, футер, CTA, контакты |
 | Адрес | Toshkent viloyati, Ohangaron tumani, Do'stlik QFY, G'alla-quduq mahallasi, Mustaqillik ko'chasi, 399-uy | `contacts.html`, футер всех страниц |
+| Часы работы | ежедневно, без выходных, 08:00–18:00; заявки на вывоз — круглосуточно | `contacts.html`, футер всех страниц, `i18n/seo.py` (LocalBusiness) |
 
 Счётчики в разметке — это `data-count` на `<span>`; JS анимирует их при попадании
 в экран. Диапазон «20–30» собран из двух счётчиков подряд.
