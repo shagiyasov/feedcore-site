@@ -72,6 +72,7 @@ dist/                  Результат сборки — это и залив�
 | Линии | 4, оборудование ERCIM Recovery Systems | `index.html`, `about.html`, `services.html` |
 | Телефон | +998 98 124-33-44 | все страницы: шапка мобильного меню, футер, CTA, контакты |
 | Адрес | Toshkent viloyati, Ohangaron tumani, Do'stlik QFY, G'alla-quduq mahallasi, Mustaqillik ko'chasi, 399-uy | `contacts.html`, футер всех страниц |
+| Часы работы | ежедневно, без выходных, 08:00–18:00; заявки на вывоз — круглосуточно | `contacts.html`, футер всех страниц, `i18n/seo.py` (LocalBusiness) |
 
 Счётчики в разметке — это `data-count` на `<span>`; JS анимирует их при попадании
 в экран. Диапазон «20–30» собран из двух счётчиков подряд.
@@ -167,8 +168,6 @@ python3 i18n/build.py
 
 ## Что заменить перед публикацией
 
-- Почты `sales@ / logistics@ / buh@feedcore.uz` — домен поставлен по умолчанию,
-  подставьте реальный.
 - Почты `sales@ / logistics@ / buh@feedcore.uz` — ящики на домене нужно завести
   отдельно, сам домен их не даёт.
 - Характеристики продукции в `index.html` и `products.html` — числа по протеину,
@@ -263,6 +262,10 @@ python3 i18n/build.py
 ## Фотографии
 
 Исходники лежат в корне проекта, для сайта пережаты в JPEG и сложены в `assets/img/`.
+Рядом с каждым JPEG лежит WebP той же картинки (на ~35% легче): в разметке фото обёрнуто
+в `<picture><source srcset="assets/img/файл.webp" type="image/webp"><img src="…jpg">…</picture>`,
+браузер берёт WebP, старые — JPEG. Добавляете фото — сделайте и WebP-версию.
+`picture{display:contents}` в `style.css` — чтобы обёртка не влияла на вёрстку.
 
 | Файл | Где | Как показан |
 |---|---|---|

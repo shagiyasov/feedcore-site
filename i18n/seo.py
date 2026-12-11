@@ -8,6 +8,8 @@
   • twitter:card                   — то же самое для X/Twitter
   • hreflang → абсолютные адреса   — так их требует Google
   • JSON-LD Organization           — карточка завода в поиске (только главные страницы)
+  • JSON-LD LocalBusiness          — адрес, телефон, часы работы (страницы контактов)
+  • JSON-LD FAQPage                — из блока «Частые вопросы», если он есть на странице
   • robots.txt, sitemap.xml        — с перечнем всех 15 страниц и языковых версий
 
 Запускается из make-dist.sh после clean_urls.py: тот уже привёл ссылки
@@ -15,6 +17,8 @@
 
 Повторный запуск безопасен: ранее вставленные теги сначала удаляются.
 """
+import html as htmllib
+import json
 import os
 import posixpath
 import re
@@ -36,6 +40,10 @@ PLANT = {
     "region": "Toshkent viloyati",
     "country": "UZ",
     "founded": "1971",
+    # часы работы — как на contacts.html: ежедневно 08:00–18:00
+    "days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+    "opens": "08:00",
+    "closes": "18:00",
 }
 PLANT_DESC = {
     "ru": "Производство куриной мясокостной и рыбной муки, переработка биологических отходов.",
@@ -71,6 +79,7 @@ def org_jsonld(lang, url):
     return (
         '<script type="application/ld+json">'
         '{"@context":"https://schema.org","@type":"Organization",'
+        f'"@id":"{SITE}/#org",'
         '"name":"FeedCore",'
         f'"url":"{url}",'
         f'"logo":"{SITE}/assets/img/logo-mark.png",'
@@ -86,6 +95,69 @@ def org_jsonld(lang, url):
         "}}"
         "</script>"
     )
+
+
+def ld(data):
+    return ('<script type="application/ld+json">'
+            + json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+            + "</script>")
+
+
+def local_business_jsonld(lang, url):
+    """Карточка завода с адресом, телефоном и часами — на страницах контактов."""
+    return ld({
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        "name": "FeedCore",
+        "url": SITE + clean_url(("" if lang == "ru" else lang + "/") + "index.html"),
+        "@id": SITE + "/#plant",
+        "parentOrganization": {"@id": SITE + "/#org"},
+        "image": SITE + OG_IMAGE,
+        "logo": SITE + "/assets/img/logo-mark.png",
+        "description": PLANT_DESC[lang],
+        "telephone": PLANT["phone"],
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": PLANT["street"],
+            "addressLocality": PLANT["locality"],
+            "addressRegion": PLANT["region"],
+            "addressCountry": PLANT["country"],
+        },
+        "openingHoursSpecification": [{
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": PLANT["days"],
+            "opens": PLANT["opens"],
+            "closes": PLANT["closes"],
+        }],
+    })
+
+
+def _text(fragment):
+    t = re.sub(r"<[^>]+>", " ", fragment)
+    return " ".join(htmllib.unescape(t).split())
+
+
+def faq_jsonld(html):
+    """FAQPage из аккордеона data-faq-item — вопросы и ответы берём прямо со страницы,
+    поэтому разметка всегда совпадает с видимым текстом на любом языке."""
+    items = re.findall(
+        r'<div class="faq__item" data-faq-item>\s*<button[^>]*>(.*?)</button>'
+        r'\s*<div class="faq__a"[^>]*>(.*?)</div>',
+        html, re.S,
+    )
+    qa = [(_text(q), _text(a)) for q, a in items]
+    qa = [(q, a) for q, a in qa if q and a]
+    if not qa:
+        return None
+    return ld({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {"@type": "Question", "name": q,
+             "acceptedAnswer": {"@type": "Answer", "text": a}}
+            for q, a in qa
+        ],
+    })
 
 
 def process(path, rel, lang):
@@ -122,6 +194,11 @@ def process(path, rel, lang):
     ]
     if os.path.basename(rel) == "index.html":
         tags.append(org_jsonld(lang, url))
+    if os.path.basename(rel) == "contacts.html":
+        tags.append(local_business_jsonld(lang, url))
+    faq = faq_jsonld(html)
+    if faq:
+        tags.append(faq)
 
     html = html.replace("</head>", "\n".join(tags) + "\n</head>", 1)
     open(path, "w", encoding="utf-8").write(html)
