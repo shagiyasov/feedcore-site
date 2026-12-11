@@ -28,7 +28,7 @@ OG_IMAGE = "/assets/img/hero-animals.jpg"
 OG_IMAGE_W, OG_IMAGE_H = 1717, 916
 
 DIST = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "dist")
-PAGES = ["index.html", "about.html", "products.html", "services.html", "contacts.html"]
+PAGES = ["index.html", "about.html", "products.html", "services.html", "contacts.html", "mbm-guide.html"]
 LANGS = {"": "ru", "en/": "en", "uz/": "uz"}
 OG_LOCALE = {"ru": "ru_RU", "en": "en_US", "uz": "uz_UZ"}
 

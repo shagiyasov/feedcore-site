@@ -15,7 +15,7 @@ DICT = {
 }
 HEAD_MAP = {'en': {r: e for r, e, u in HEADS}, 'uz': {r: u for r, e, u in HEADS}}
 
-PAGES = ['index.html','about.html','products.html','services.html','contacts.html']
+PAGES = ['index.html','about.html','products.html','services.html','contacts.html','mbm-guide.html']
 LANGS = [('ru','RU','Русский'), ('en','EN','English'), ('uz','UZ','O‘zbekcha')]
 
 # ---- Блоки, которые переводятся целиком (порядок слов не совпадает) ----

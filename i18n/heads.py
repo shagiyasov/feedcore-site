@@ -123,4 +123,16 @@ HEADS = [
  ("Частые вопросы "+S+"по услугам"+E,
   "Frequently asked questions "+S+"about the services"+E,
   "Xizmatlar bo‘yicha "+S+"ko‘p beriladigan savollar"+E),
+
+ ("Как выбрать <span class=\"serif\">мясокостную</span> муку",
+  "How to choose <span class=\"serif\">meat and bone</span> meal",
+  "<span class=\"serif\">Go‘sht-suyak</span> unini qanday tanlash"),
+
+ ("Что запросить у <span class=\"serif\">поставщика</span>",
+  "What to ask the <span class=\"serif\">supplier</span> for",
+  "<span class=\"serif\">Yetkazib beruvchidan</span> nimani so‘rash kerak"),
+
+ ("Частые вопросы о <span class=\"serif\">выборе</span> муки",
+  "FAQ on <span class=\"serif\">choosing</span> the meal",
+  "Unni <span class=\"serif\">tanlash</span> bo‘yicha ko‘p beriladigan savollar"),
 ]
