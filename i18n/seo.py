@@ -40,8 +40,8 @@ PLANT = {
     "region": "Toshkent viloyati",
     "country": "UZ",
     "founded": "1971",
-    # часы работы — как на contacts.html: Пн–Пт 08:00–18:00
-    "days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+    # часы работы — как на contacts.html: ежедневно 08:00–18:00
+    "days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
     "opens": "08:00",
     "closes": "18:00",
 }
