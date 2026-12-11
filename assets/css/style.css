@@ -948,3 +948,9 @@ picture{display:contents}
 main{position:relative;z-index:1}
 .footer{z-index:1}
 @media(prefers-reduced-motion:reduce){.scroll-glow{transition:none}}
+
+/* ---------- Статья (mbm-guide.html) ---------- */
+.prose{max-width:72ch}
+.prose p{color:var(--muted);font-size:clamp(15px,1.2vw,17px);line-height:1.7}
+.prose p + p{margin-top:14px}
+.prose .h3{margin-top:clamp(32px,4vw,48px);margin-bottom:14px}

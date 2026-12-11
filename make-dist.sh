@@ -11,7 +11,7 @@ python3 i18n/build.py
 echo "→ собираю dist/"
 rm -rf dist dist.zip
 mkdir -p dist
-cp index.html about.html products.html services.html contacts.html dist/
+cp index.html about.html products.html services.html contacts.html mbm-guide.html dist/
 cp -R en uz assets dist/
 
 echo "→ чищу адреса (/about вместо about.html)"
