@@ -135,4 +135,16 @@ HEADS = [
  ("Частые вопросы о <span class=\"serif\">выборе</span> муки",
   "FAQ on <span class=\"serif\">choosing</span> the meal",
   "Unni <span class=\"serif\">tanlash</span> bo‘yicha ko‘p beriladigan savollar"),
+
+ ("Утилизация отходов <span class=\"serif\">птицефабрики</span>",
+  "Poultry farm <span class=\"serif\">waste</span> disposal",
+  "Parranda fabrikasi <span class=\"serif\">chiqindilarini</span> utilizatsiya qilish"),
+
+ ("Что подготовить к <span class=\"serif\">заявке</span>",
+  "What to prepare for the <span class=\"serif\">request</span>",
+  "<span class=\"serif\">Arizaga</span> nimani tayyorlash kerak"),
+
+ ("Частые вопросы <span class=\"serif\">птицефабрик</span>",
+  "FAQ from <span class=\"serif\">poultry farms</span>",
+  "<span class=\"serif\">Parranda fabrikalarining</span> ko‘p beriladigan savollari"),
 ]
