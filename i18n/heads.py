@@ -4,9 +4,9 @@ def h(*p): return ''.join(p)
 
 # (RU inner html, EN inner html, UZ inner html)
 HEADS = [
- ("FeedCore — завод "+S+"полного цикла"+E+" переработки",
-  "FeedCore — a "+S+"full-cycle"+E+" processing plant",
-  "FeedCore — "+S+"to‘liq siklli"+E+" qayta ishlash zavodi"),
+ ("FeedCore — завод мясокостной муки "+S+"полного цикла"+E,
+  "FeedCore — a "+S+"full-cycle"+E+" meat and bone meal plant",
+  "FeedCore — "+S+"to‘liq siklli"+E+" go‘sht-suyak uni zavodi"),
 
  ("Линия, которая "+S+"не зависит"+E+" от погоды и сезона",
   "A line that "+S+"does not depend"+E+" on weather or season",
@@ -20,9 +20,9 @@ HEADS = [
   "How the plant "+S+"changed"+E,
   "Zavod qanday "+S+"o‘zgardi"+E),
 
- ("Свяжитесь "+S+"с нами"+E,
-  "Get in "+S+"touch"+E,
-  "Biz bilan "+S+"bog‘laning"+E),
+ ("Контакты завода "+S+"FeedCore"+E,
+  "FeedCore plant "+S+"contacts"+E,
+  "FeedCore zavodi "+S+"kontaktlari"+E),
 
  ("Производственная "+S+"площадка"+E,
   "The production "+S+"site"+E,
@@ -96,9 +96,9 @@ HEADS = [
   "Frequently asked questions "+S+"about the products"+E,
   "Mahsulot bo‘yicha "+S+"ko‘p beriladigan savollar"+E),
 
- ("Рендеринг "+S+"и переработка"+E+" биологических отходов",
-  "Rendering "+S+"and processing"+E+" of biological waste",
-  "Biologik chiqindilarni "+S+"rendering va qayta ishlash"+E),
+ ("Утилизация "+S+"и переработка"+E+" биологических отходов",
+  "Disposal "+S+"and processing"+E+" of biological waste",
+  "Biologik chiqindilarni "+S+"utilizatsiya va qayta ishlash"+E),
 
  ("Что мы "+S+"берём"+E+" на себя",
   "What we "+S+"take on"+E,
