@@ -20,9 +20,9 @@ HEADS = [
   "How the plant "+S+"changed"+E,
   "Zavod qanday "+S+"o‘zgardi"+E),
 
- ("Свяжитесь "+S+"с нами"+E,
-  "Get in "+S+"touch"+E,
-  "Biz bilan "+S+"bog‘laning"+E),
+ ("Контакты завода "+S+"FeedCore"+E,
+  "FeedCore plant "+S+"contacts"+E,
+  "FeedCore zavodi "+S+"kontaktlari"+E),
 
  ("Производственная "+S+"площадка"+E,
   "The production "+S+"site"+E,

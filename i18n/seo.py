@@ -12,6 +12,7 @@
   • JSON-LD FAQPage                — из блока «Частые вопросы», если он есть на странице
   • JSON-LD BreadcrumbList         — «хлебные крошки» в выдаче (все страницы, кроме главных)
   • JSON-LD Article                — для статей (список ARTICLES)
+  • иконка сайта                   — файлами: иконку из data-URI Google в выдачу не берёт
   • robots.txt, sitemap.xml        — с перечнем всех 15 страниц и языковых версий
 
 Запускается из make-dist.sh после clean_urls.py: тот уже привёл ссылки
@@ -65,6 +66,16 @@ INJECTED = re.compile(
     r'|meta name="twitter:[^"]*"[^>]*>'
     r'|script type="application/ld\+json">.*?</script>)',
     re.S,
+)
+
+
+# Иконка сайта для браузера, поиска и домашнего экрана телефона
+ICON_DATA_URI = re.compile(r'<link rel="icon" href="data:[^"]*">')
+ICONS = (
+    '<link rel="icon" href="/favicon.ico" sizes="48x48">\n'
+    '<link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">\n'
+    '<link rel="icon" href="/assets/icons/favicon-96.png" type="image/png" sizes="96x96">\n'
+    '<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">'
 )
 
 
@@ -232,6 +243,7 @@ def article_jsonld(html, rel, lang, url):
 def process(path, rel, lang):
     html = open(path, encoding="utf-8").read()
     html = INJECTED.sub("", html)
+    html = ICON_DATA_URI.sub(ICONS, html)
 
     url = SITE + clean_url(rel)
 
