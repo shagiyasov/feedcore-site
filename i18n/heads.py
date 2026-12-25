@@ -147,4 +147,12 @@ HEADS = [
  ("Частые вопросы <span class=\"serif\">птицефабрик</span>",
   "FAQ from <span class=\"serif\">poultry farms</span>",
   "<span class=\"serif\">Parranda fabrikalarining</span> ko‘p beriladigan savollari"),
+
+ ("Рыбная мука: как <span class=\"serif\">выбрать</span> и купить",
+  "Fish meal: how to <span class=\"serif\">choose</span> and buy",
+  "Baliq uni: qanday <span class=\"serif\">tanlash</span> va sotib olish"),
+
+ ("Частые вопросы о <span class=\"serif\">рыбной</span> муке",
+  "FAQ on <span class=\"serif\">fish</span> meal",
+  "<span class=\"serif\">Baliq</span> uni bo‘yicha ko‘p beriladigan savollar"),
 ]
