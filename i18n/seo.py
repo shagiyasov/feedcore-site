@@ -29,6 +29,16 @@ import re
 SITE = "https://feedcore.uz"
 OG_IMAGE = "/assets/img/hero-animals.jpg"
 OG_IMAGE_W, OG_IMAGE_H = 1717, 916
+# Своя картинка превью для страниц, где есть подходящее фото (Telegram, WhatsApp,
+# соцсети; у статей — ещё и картинка в разметке Article). Остальные — OG_IMAGE.
+# Только горизонтальные JPEG: вертикальные кадры мессенджеры обрезают.
+PAGE_IMAGES = {
+    "products.html": ("/assets/img/production-line.jpg", 854, 480),
+    "services.html": ("/assets/img/services-truck.jpg", 1600, 1200),
+    "mbm-guide.html": ("/assets/img/lab-analysis.jpg", 854, 480),
+    "poultry-waste.html": ("/assets/img/services-truck.jpg", 1600, 1200),
+    "fish-meal.html": ("/assets/img/raw-fish.jpg", 1400, 788),
+}
 
 DIST = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "dist")
 PAGES = ["index.html", "about.html", "products.html", "services.html", "contacts.html", "mbm-guide.html"]
@@ -51,7 +61,14 @@ PLANT = {
 # Статьи: файл → (раздел-родитель в крошках, дата публикации, дата обновления)
 ARTICLES = {
     "mbm-guide.html": ("products.html", "2026-12-11", "2026-12-11"),
+    "poultry-waste.html": ("services.html", "2026-12-18", "2026-12-18"),
+    "fish-meal.html": ("products.html", "2026-12-25", "2026-12-25"),
 }
+
+
+def page_image(rel):
+    """Картинка превью страницы: (адрес от корня, ширина, высота)."""
+    return PAGE_IMAGES.get(os.path.basename(rel), (OG_IMAGE, OG_IMAGE_W, OG_IMAGE_H))
 
 PLANT_DESC = {
     "ru": "Производство куриной мясокостной и рыбной муки, переработка биологических отходов.",
@@ -231,7 +248,7 @@ def article_jsonld(html, rel, lang, url):
         "description": htmllib.unescape(desc.group(1)) if desc else "",
         "inLanguage": lang,
         "mainEntityOfPage": url,
-        "image": SITE + OG_IMAGE,
+        "image": SITE + page_image(rel)[0],
         "datePublished": published,
         "dateModified": modified,
         "author": {"@type": "Organization", "name": "FeedCore", "url": SITE + "/"},
@@ -263,14 +280,15 @@ def process(path, rel, lang):
         r'<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">', abs_alt, html
     )
 
+    img, img_w, img_h = page_image(rel)
     tags = [
         f'<link rel="canonical" href="{url}">',
         f'<meta property="og:url" content="{url}">',
         f'<meta property="og:site_name" content="FeedCore">',
         f'<meta property="og:locale" content="{OG_LOCALE[lang]}">',
-        f'<meta property="og:image" content="{SITE}{OG_IMAGE}">',
-        f'<meta property="og:image:width" content="{OG_IMAGE_W}">',
-        f'<meta property="og:image:height" content="{OG_IMAGE_H}">',
+        f'<meta property="og:image" content="{SITE}{img}">',
+        f'<meta property="og:image:width" content="{img_w}">',
+        f'<meta property="og:image:height" content="{img_h}">',
         '<meta name="twitter:card" content="summary_large_image">',
     ]
     if os.path.basename(rel) == "index.html":
