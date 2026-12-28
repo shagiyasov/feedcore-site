@@ -13,6 +13,8 @@ rm -rf dist dist.zip
 mkdir -p dist
 cp index.html about.html products.html services.html contacts.html mbm-guide.html dist/
 cp -R en uz assets dist/
+# страница «не найдено» и иконка должны лежать в корне сайта
+cp 404.html assets/icons/favicon.ico dist/
 
 echo "→ чищу адреса (/about вместо about.html)"
 python3 i18n/clean_urls.py

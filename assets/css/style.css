@@ -954,3 +954,8 @@ main{position:relative;z-index:1}
 .prose p{color:var(--muted);font-size:clamp(15px,1.2vw,17px);line-height:1.7}
 .prose p + p{margin-top:14px}
 .prose .h3{margin-top:clamp(32px,4vw,48px);margin-bottom:14px}
+
+/* Узкие телефоны: длинная подпись кнопки переносится, а не распирает страницу */
+@media(max-width:400px){
+  .btn{white-space:normal;text-align:center;max-width:100%}
+}
