@@ -155,4 +155,12 @@ HEADS = [
  ("Частые вопросы о <span class=\"serif\">рыбной</span> муке",
   "FAQ on <span class=\"serif\">fish</span> meal",
   "<span class=\"serif\">Baliq</span> uni bo‘yicha ko‘p beriladigan savollar"),
+
+ ("Утилизация отходов <span class=\"serif\">мясокомбината</span>",
+  "Meat plant <span class=\"serif\">waste</span> disposal",
+  "Go‘sht kombinati <span class=\"serif\">chiqindilarini</span> utilizatsiya qilish"),
+
+ ("Частые вопросы <span class=\"serif\">мясокомбинатов</span>",
+  "FAQ from <span class=\"serif\">meat plants</span>",
+  "<span class=\"serif\">Go‘sht kombinatlarining</span> ko‘p beriladigan savollari"),
 ]
